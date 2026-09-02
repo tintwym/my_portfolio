@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { resumes } from '@/data/content';
+import { getDefaultResume, resumes } from '@/data/content';
 
 type ResumeDownloadProps = {
   className?: string;
@@ -27,7 +27,7 @@ export default function ResumeDownload({
   const rootRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const defaultResume = resumes.find((resume) => resume.default) ?? resumes[0];
+  const defaultResume = getDefaultResume();
 
   useEffect(() => {
     setMounted(true);

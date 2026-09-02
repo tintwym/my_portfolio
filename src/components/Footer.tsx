@@ -1,8 +1,8 @@
-import { resumes, site } from '@/data/content';
+import { getDefaultResume, site } from '@/data/content';
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const defaultResume = resumes.find((resume) => resume.default) ?? resumes[0];
+  const defaultResume = getDefaultResume();
 
   return (
     <footer className="site-footer">

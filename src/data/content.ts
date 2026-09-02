@@ -18,7 +18,16 @@ export const site = {
   },
 } as const;
 
-export const resumes = [
+export type ResumeItem = {
+  id: string;
+  label: string;
+  description: string;
+  path: string;
+  fileName: string;
+  default?: boolean;
+};
+
+export const resumes: readonly ResumeItem[] = [
   {
     id: 'full-stack',
     label: 'Full-Stack Developer',
@@ -48,7 +57,11 @@ export const resumes = [
     path: '/resumes/Tint_Wai_Yan_Min_Mobile_App_Developer_Resume.pdf',
     fileName: 'Tint_Wai_Yan_Min_Mobile_App_Developer_Resume.pdf',
   },
-] as const;
+];
+
+export function getDefaultResume(): ResumeItem {
+  return resumes.find((resume) => resume.default) ?? resumes[0];
+}
 
 export const highlights = {
   items: [
