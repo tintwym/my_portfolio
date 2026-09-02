@@ -131,7 +131,7 @@ export const experience = {
         },
         {
           label: 'SpiceRoute',
-          text: 'FastAPI and PostgreSQL recipe platform with a Flutter client, Firebase authentication, internationalisation, and AI recipe generation with streaming chat. (Released)',
+          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live at spiceroute-recipe.vercel.app. (In progress)',
         },
       ],
     },
@@ -269,6 +269,7 @@ export const skills = {
         'Docker',
         'CI/CD (GitHub Actions)',
         'Firebase',
+        'Supabase',
         'AWS (EC2, S3 foundational)',
         'Agile / Scrum',
       ],
@@ -309,9 +310,9 @@ export const projects = {
   featured: [
     {
       name: 'SpiceRoute',
-      why: 'AI-assisted multilingual recipes with a production-shaped FastAPI backend.',
+      why: 'Flutter recipe app with Supabase, AI generation, and a live web demo.',
       href: 'https://github.com/tintwym/spiceroute-backend',
-      tag: 'FastAPI · Flutter · AI',
+      tag: 'Flutter · Supabase · AI',
     },
     {
       name: 'Novora HRMS',
@@ -335,18 +336,17 @@ export const projects = {
       items: [
         {
           name: 'SpiceRoute — Recipe AI Generator',
-          tag: 'Python · FastAPI · Flutter · AI / LLM',
+          tag: 'Flutter · Supabase · FastAPI · AI / LLM',
           image: '/images/spiceroute.png',
           imageAlt: 'SpiceRoute culinary studio with recipe grid, region filters, and AI features',
           problem:
             'Cooks needed multilingual recipes plus an AI creator and companion that did not lock them to a single LLM vendor.',
           actions:
-            'Built a FastAPI and PostgreSQL backend with AI recipe generation, streaming chat, Firebase authentication, and internationalisation, paired with a Flutter client.',
+            'Built a Flutter client (web and mobile) with Supabase for authentication and data, plus a FastAPI layer for AI recipe generation, streaming chat, and internationalisation.',
           outcomes:
-            'Shipped an API with a curated catalogue, rate limits, and OpenAI-compatible providers (Groq, OpenAI, and Ollama).',
+            'Shipped a live web app with a curated catalogue, rate limits, and OpenAI-compatible providers (Groq, OpenAI, and Ollama).',
           href: 'https://github.com/tintwym/spiceroute-backend',
-          demo: '',
-          demoUnavailable: 'mobile',
+          demo: 'https://spiceroute-recipe.vercel.app/',
           status: 'in-progress',
         },
         {
