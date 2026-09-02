@@ -47,7 +47,7 @@ src/
 └── utils/         # Scroll helpers
 public/
 ├── images/        # Project screenshots and profile photo
-└── *.docx         # CV download
+└── resumes/       # CV PDFs (download dropdown)
 ```
 
 ## Deploy
