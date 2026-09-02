@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Outfit } from 'next/font/google';
 import JsonLd from '@/components/JsonLd';
 import { site } from '@/data/content';
+import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
 
 const fraunces = Fraunces({
@@ -18,7 +19,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.meta.url),
+  metadataBase: getSiteUrl(),
   title: site.meta.title,
   description: site.meta.description,
   keywords: [
@@ -57,9 +58,6 @@ export const metadata: Metadata = {
     title: site.meta.title,
     description: site.meta.description,
     images: ['/images/profile.png'],
-  },
-  icons: {
-    icon: '/favicon.svg',
   },
   robots: {
     index: true,
