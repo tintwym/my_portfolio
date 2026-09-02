@@ -7,7 +7,7 @@ export const site = {
   tagline:
     'Full-stack developer with commercial experience in Laravel and Vue, plus recent delivery in Java Spring Boot, React (TypeScript), Python FastAPI, and Flutter—shipping reliable APIs, clear contracts, and product-facing experiences.',
   email: 'tintwaiyanmin.sg@gmail.com',
-  phone: '+65 9340 0563',
+  phone: '+65 9072 9943',
   linkedin: 'https://www.linkedin.com/in/tint-wai-yan-min-a689b430b/',
   github: 'https://github.com/tintwym',
   meta: {

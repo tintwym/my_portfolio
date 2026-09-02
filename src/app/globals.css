@@ -1187,6 +1187,9 @@ ul {
 
 .project-visual {
   margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-rows: 1.65rem minmax(0, 1fr);
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: calc(var(--radius) + 2px);
   border: 1px solid var(--color-border);
@@ -1196,6 +1199,7 @@ ul {
 
 .project-visual::before {
   content: '';
+  grid-row: 1;
   display: block;
   height: 1.65rem;
   background: linear-gradient(180deg, #f8fafb 0%, #eef2f5 100%);
@@ -1208,9 +1212,12 @@ ul {
 }
 
 .project-visual img {
+  grid-row: 2;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   background: #fff;
 }
 
