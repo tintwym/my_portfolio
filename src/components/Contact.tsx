@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { contact } from '@/data/content';
+import { contact, site } from '@/data/content';
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const RAW_FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+const FORMSPREE_ID =
+  RAW_FORMSPREE_ID && RAW_FORMSPREE_ID !== 'your-formspree-id' ? RAW_FORMSPREE_ID : '';
 
 function LinkIcon({ type }: { type: (typeof contact.links)[number]['type'] }) {
   const common = {
@@ -58,7 +60,7 @@ function openMailto({
   subject: string;
   message: string;
 }) {
-  const to = 'tintwaiyanmin.sg@gmail.com';
+  const to = site.email;
   const mailSubject = encodeURIComponent(subject || `Portfolio enquiry from ${name}`);
   const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
   window.location.href = `mailto:${to}?subject=${mailSubject}&body=${body}`;
@@ -105,10 +107,7 @@ export default function Contact() {
     }
 
     openMailto(payload);
-    setStatus(
-      'Opening your email app with this message. Tip: add NEXT_PUBLIC_FORMSPREE_ID to enable direct form delivery.'
-    );
-    form.reset();
+    setStatus('Opening your email app with this message.');
   };
 
   return (

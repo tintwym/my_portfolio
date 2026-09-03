@@ -374,6 +374,19 @@ ul {
   color: rgba(255, 255, 255, 0.92);
 }
 
+.site-nav.is-menu-open .nav-logo {
+  position: relative;
+  z-index: 3;
+}
+
+.site-nav.is-menu-open:not(.is-scrolled) .nav-logo {
+  color: var(--color-ink);
+}
+
+.site-nav.is-menu-open:not(.is-scrolled) .nav-links a.is-active {
+  color: var(--color-accent);
+}
+
 .site-nav:not(.is-scrolled) .nav-links a:hover {
   color: #fff;
 }
@@ -702,6 +715,7 @@ ul {
 .hero-anim:nth-child(4) { animation-delay: 0.32s; }
 .hero-anim:nth-child(5) { animation-delay: 0.4s; }
 .hero-anim:nth-child(6) { animation-delay: 0.48s; }
+.hero-anim:nth-child(7) { animation-delay: 0.56s; }
 
 @keyframes heroIn {
   to {
@@ -832,11 +846,20 @@ ul {
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+  animation: revealSafety 0.4s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
 }
 
 .reveal.is-visible {
+  animation: none;
   opacity: 1;
   transform: translateY(0);
+}
+
+@keyframes revealSafety {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .reveal.is-visible .about-block {
@@ -1665,7 +1688,8 @@ ul {
   }
 
   .nav-links.is-open a:hover,
-  .site-nav:not(.is-scrolled) .nav-links.is-open a:hover {
+  .site-nav:not(.is-scrolled) .nav-links.is-open a:hover,
+  .site-nav:not(.is-scrolled) .nav-links.is-open a.is-active {
     color: var(--color-accent);
   }
 

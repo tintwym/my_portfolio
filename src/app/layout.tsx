@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description:
       'Full-stack engineer focused on reliable APIs, React experiences, and cloud-ready delivery. Open to opportunities in Singapore.',
     type: 'website',
-    url: site.meta.url,
+    url: getSiteUrl().toString(),
     siteName: `${site.name} — Portfolio`,
     locale: 'en_SG',
     images: [

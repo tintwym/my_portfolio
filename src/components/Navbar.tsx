@@ -72,7 +72,10 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`site-nav${scrolled ? ' is-scrolled' : ''}`} aria-label="Main navigation">
+    <nav
+      className={`site-nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}
+      aria-label="Main navigation"
+    >
       <a href="#home" className="nav-logo" onClick={(e) => handleNavClick(e, '#home')}>
         {site.name}
       </a>

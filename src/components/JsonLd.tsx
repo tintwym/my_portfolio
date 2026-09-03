@@ -1,4 +1,5 @@
 import { site } from '@/data/content';
+import { getSiteUrl } from '@/lib/site-url';
 
 export default function JsonLd() {
   const schema = {
@@ -10,7 +11,7 @@ export default function JsonLd() {
     description: site.meta.description,
     email: site.email,
     telephone: site.phone,
-    url: site.meta.url,
+    url: getSiteUrl().toString(),
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Singapore',

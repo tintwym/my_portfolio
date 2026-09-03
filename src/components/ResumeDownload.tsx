@@ -11,7 +11,8 @@ type ResumeDownloadProps = {
 };
 
 type MenuPosition = {
-  top: number;
+  top?: number;
+  bottom?: number;
   left: number;
   width: number;
 };
@@ -40,11 +41,26 @@ export default function ResumeDownload({
       const rect = actionsRef.current?.getBoundingClientRect();
       if (!rect) return;
 
-      setMenuPosition({
-        top: rect.bottom + 8,
-        left: rect.left,
-        width: rect.width,
-      });
+      const gutter = 12;
+      const width = Math.min(Math.max(rect.width, 296), window.innerWidth - gutter * 2);
+      const left = Math.min(Math.max(gutter, rect.left), window.innerWidth - width - gutter);
+      const estimatedHeight = 280;
+      const spaceBelow = window.innerHeight - rect.bottom - gutter;
+      const openAbove = spaceBelow < estimatedHeight && rect.top > spaceBelow;
+
+      setMenuPosition(
+        openAbove
+          ? {
+              bottom: window.innerHeight - rect.top + 8,
+              left,
+              width,
+            }
+          : {
+              top: rect.bottom + 8,
+              left,
+              width,
+            }
+      );
     };
 
     updatePosition();
@@ -90,9 +106,11 @@ export default function ResumeDownload({
         role="menu"
         aria-label="Resume versions"
         style={{
-          top: menuPosition.top,
+          top: menuPosition.top ?? 'auto',
+          bottom: menuPosition.bottom ?? 'auto',
           left: menuPosition.left,
-          minWidth: Math.max(menuPosition.width, 18.5 * 16),
+          minWidth: menuPosition.width,
+          maxWidth: `calc(100vw - 24px)`,
         }}
       >
         <p className="resume-download-menu-title">Choose a version</p>

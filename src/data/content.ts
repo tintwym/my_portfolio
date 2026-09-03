@@ -14,7 +14,7 @@ export const site = {
     title: 'Tint Wai Yan Min (Andrew) — Full-Stack Developer | Singapore',
     description:
       'Tint Wai Yan Min (Andrew) — full-stack developer in Singapore. NUS Graduate Diploma in Systems Analysis. Java, Spring Boot, React, TypeScript, Python, FastAPI, PHP, Laravel, Flutter, APIs.',
-    url: 'https://tintwaiyanmin.dev',
+    url: 'https://tint-wai-yan-min-portfolio.vercel.app',
   },
 } as const;
 
@@ -119,7 +119,7 @@ export const experience = {
       bullets: [
         {
           label: 'Home Mart',
-          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. (Released)',
+          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. (In progress)',
         },
         {
           label: 'Novora HRMS',
@@ -127,7 +127,7 @@ export const experience = {
         },
         {
           label: 'Event Planner',
-          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. (Released)',
+          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. (In progress)',
         },
         {
           label: 'SpiceRoute',
@@ -426,7 +426,7 @@ export const projects = {
             'Contributed Spring Boot services and coordinated with Kotlin and Python components and React clients.',
           outcomes: 'Gained polyglot integration practice with clearer cross-repository API alignment.',
           href: 'https://github.com/tintwym/movie_verse_backend',
-          demo: '',
+          demo: 'https://movie-verse-nus-iss.vercel.app/',
           status: 'academic',
         },
         {
@@ -456,13 +456,13 @@ export const contact = {
   subtext:
     'For roles, collaborations, or technical questions, reach out by email or LinkedIn. I typically respond within one to two business days.',
   links: [
-    { type: 'phone' as const, label: '+65 9340 0563', href: 'tel:+6593400563' },
-    { type: 'email' as const, label: 'tintwaiyanmin.sg@gmail.com', href: 'mailto:tintwaiyanmin.sg@gmail.com' },
+    { type: 'phone' as const, label: site.phone, href: `tel:${site.phone.replace(/\s+/g, '')}` },
+    { type: 'email' as const, label: site.email, href: `mailto:${site.email}` },
     {
       type: 'linkedin' as const,
       label: 'Tint Wai Yan Min — LinkedIn',
-      href: 'https://www.linkedin.com/in/tint-wai-yan-min-a689b430b/',
+      href: site.linkedin,
     },
-    { type: 'github' as const, label: 'github.com/tintwym', href: 'https://github.com/tintwym' },
+    { type: 'github' as const, label: 'github.com/tintwym', href: site.github },
   ],
 };

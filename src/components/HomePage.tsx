@@ -24,14 +24,12 @@ export default function HomePage() {
     const { hash } = window.location;
 
     if (hash) {
-      try {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      } catch {
-        /* ignore */
-      }
+      const go = () => scrollToHash(hash);
+      window.requestAnimationFrame(go);
+      window.setTimeout(go, 120);
+    } else {
+      window.scrollTo(0, 0);
     }
-
-    window.scrollTo(0, 0);
 
     const active = document.activeElement;
     if (active instanceof HTMLElement && active.closest('#contact')) {
