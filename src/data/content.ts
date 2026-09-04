@@ -389,7 +389,7 @@ export const projects = {
             'Built a React and Vite planner with day timelines, conflict detection, PDF and ICS export, and an Expo companion. Express and Gemini assist with weather and mood boards.',
           outcomes: 'Delivered an end-to-end planning flow from catalogue browse to printable proposals.',
           href: 'https://github.com/tintwym/event-planner',
-          demo: 'https://meridian-event-planner.vercel.app/',
+          demo: 'https://meridian-atelier-club.vercel.app/',
           status: 'in-progress',
         },
       ] satisfies ProjectItem[],
