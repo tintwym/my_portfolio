@@ -1,12 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
-import ResumeDownload from '@/components/ResumeDownload';
-import {
-  MOBILE_MORE_SECTION_IDS,
-  mobileMoreLinks,
-  mobileTabs,
-} from '@/data/content';
+import { useState } from 'react';
+import { mobileTabs } from '@/data/content';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToHash } from '@/utils/scroll';
 
@@ -19,6 +14,12 @@ const SECTION_IDS = [
   'projects',
   'contact',
 ] as const;
+
+/** Keep Exp highlighted while scrolling Education / Skills (between Exp and Projects). */
+function resolveTabId(sectionId: string) {
+  if (sectionId === 'education' || sectionId === 'skills') return 'experience';
+  return sectionId;
+}
 
 type TabIconProps = { active?: boolean };
 
@@ -35,6 +36,15 @@ function IconAbout({ active }: TabIconProps) {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.25 : 1.75} aria-hidden="true">
       <circle cx="12" cy="8" r="3.25" />
       <path d="M5.5 19.5c1.6-3.2 4-4.75 6.5-4.75s4.9 1.55 6.5 4.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconExperience({ active }: TabIconProps) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.25 : 1.75} aria-hidden="true">
+      <rect x="2.5" y="7" width="19" height="13" rx="2" />
+      <path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M2.5 12h19" strokeLinecap="round" />
     </svg>
   );
 }
@@ -59,19 +69,10 @@ function IconContact({ active }: TabIconProps) {
   );
 }
 
-function IconMore({ active }: TabIconProps) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.25 : 1.75} aria-hidden="true">
-      <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-      <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 const TAB_ICONS = {
   home: IconHome,
   about: IconAbout,
+  experience: IconExperience,
   projects: IconProjects,
   contact: IconContact,
 } as const;
@@ -79,145 +80,37 @@ const TAB_ICONS = {
 export default function MobileTabBar() {
   const scrollActiveId = useActiveSection(SECTION_IDS);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
-  const activeId = pinnedId ?? scrollActiveId;
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreBtnRef = useRef<HTMLButtonElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-  const moreActive = (MOBILE_MORE_SECTION_IDS as readonly string[]).includes(activeId);
-
-  useEffect(() => {
-    document.body.classList.toggle('mobile-sheet-open', moreOpen);
-    return () => document.body.classList.remove('mobile-sheet-open');
-  }, [moreOpen]);
-
-  useEffect(() => {
-    if (!moreOpen) return undefined;
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMoreOpen(false);
-        moreBtnRef.current?.focus();
-      }
-    };
-
-    const onResize = () => {
-      if (window.innerWidth > 768) setMoreOpen(false);
-    };
-
-    document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-
-    const firstLink = sheetRef.current?.querySelector<HTMLElement>('a, button');
-    firstLink?.focus();
-
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [moreOpen]);
+  const activeId = resolveTabId(pinnedId ?? scrollActiveId);
 
   const handleTabClick = (href: string) => {
     setPinnedId(href.slice(1));
-    setMoreOpen(false);
-    scrollToHash(href);
-    window.setTimeout(() => setPinnedId(null), 900);
-  };
-
-  const handleMoreLink = (href: string) => {
-    setPinnedId(href.slice(1));
-    setMoreOpen(false);
     scrollToHash(href);
     window.setTimeout(() => setPinnedId(null), 900);
   };
 
   return (
-    <>
-      <nav className="mobile-tabbar" aria-label="Mobile sections">
-        {mobileTabs.map((tab) => {
-          const Icon = TAB_ICONS[tab.id];
-          const isActive = !moreOpen && activeId === tab.id;
-          return (
-            <a
-              key={tab.id}
-              href={tab.href}
-              className={`mobile-tab${isActive ? ' is-active' : ''}`}
-              aria-current={isActive ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick(tab.href);
-              }}
-            >
-              <span className="mobile-tab-icon">
-                <Icon active={isActive} />
-              </span>
-              <span>{tab.label}</span>
-            </a>
-          );
-        })}
-        <button
-          type="button"
-          className={`mobile-tab${moreOpen || moreActive ? ' is-active' : ''}`}
-          ref={moreBtnRef}
-          aria-label="More sections"
-          aria-expanded={moreOpen}
-          aria-controls="mobile-more-sheet"
-          onClick={() => setMoreOpen((v) => !v)}
-        >
-          <span className="mobile-tab-icon">
-            <IconMore active={moreOpen || moreActive} />
-          </span>
-          <span>More</span>
-        </button>
-      </nav>
-
-      <div
-        className={`mobile-sheet-backdrop${moreOpen ? ' is-open' : ''}`}
-        aria-hidden={!moreOpen}
-        onClick={() => {
-          setMoreOpen(false);
-          moreBtnRef.current?.focus();
-        }}
-      />
-
-      <div
-        className={`mobile-sheet${moreOpen ? ' is-open' : ''}`}
-        id="mobile-more-sheet"
-        ref={sheetRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-hidden={!moreOpen}
-      >
-        <div className="mobile-sheet-handle" aria-hidden="true" />
-        <h2 className="mobile-sheet-title" id={titleId}>
-          More
-        </h2>
-        <ul className="mobile-sheet-links">
-          {mobileMoreLinks.map((link) => {
-            const id = link.href.slice(1);
-            const isActive = activeId === id;
-            return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={isActive ? 'is-active' : undefined}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleMoreLink(link.href);
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mobile-sheet-cv">
-          <ResumeDownload variant="mobile-list" />
-        </div>
-      </div>
-    </>
+    <nav className="mobile-tabbar" aria-label="Mobile sections">
+      {mobileTabs.map((tab) => {
+        const Icon = TAB_ICONS[tab.id];
+        const isActive = activeId === tab.id;
+        return (
+          <a
+            key={tab.id}
+            href={tab.href}
+            className={`mobile-tab${isActive ? ' is-active' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              handleTabClick(tab.href);
+            }}
+          >
+            <span className="mobile-tab-icon">
+              <Icon active={isActive} />
+            </span>
+            <span>{tab.label}</span>
+          </a>
+        );
+      })}
+    </nav>
   );
 }
