@@ -1,17 +1,33 @@
 /* ── Ocean-ink editorial theme ── */
 :root {
+  color-scheme: light;
   --color-ink: #0f1c2e;
   --color-ink-soft: #243447;
   --color-muted: #5a6b7d;
   --color-mist: #e8eef4;
   --color-mist-deep: #d4dde8;
   --color-surface: #f5f8fb;
+  --color-elevated: #ffffff;
   --color-white: #ffffff;
+  --color-on-accent: #ffffff;
   --color-accent: #0f766e;
   --color-accent-hover: #0d5f59;
   --color-accent-soft: rgba(15, 118, 110, 0.12);
   --color-border: rgba(15, 28, 46, 0.1);
   --color-border-strong: rgba(15, 28, 46, 0.18);
+  --color-page-a: #eef3f8;
+  --color-page-b: #f5f8fb;
+  --color-page-c: #e6eef5;
+  --color-grid: rgba(15, 28, 46, 0.035);
+  --color-nav-scrolled: rgba(245, 248, 251, 0.92);
+  --color-tabbar-bg: rgba(245, 248, 251, 0.94);
+  --color-card: rgba(255, 255, 255, 0.82);
+  --color-card-strong: rgba(255, 255, 255, 0.9);
+  --color-panel: rgba(255, 255, 255, 0.75);
+  --color-panel-soft: rgba(255, 255, 255, 0.45);
+  --color-menu: rgba(255, 255, 255, 0.98);
+  --color-overlay: rgba(15, 28, 46, 0.42);
+  --color-shadow: rgba(15, 28, 46, 0.12);
   --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-outfit), system-ui, sans-serif;
   --content-max: 1120px;
@@ -19,6 +35,39 @@
   --nav-h: 4.25rem;
   --radius: 10px;
   --transition: 0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-ink: #e8eef4;
+    --color-ink-soft: #c5d0dc;
+    --color-muted: #8b9aab;
+    --color-mist: #1a2636;
+    --color-mist-deep: #243447;
+    --color-surface: #0c1219;
+    --color-elevated: #152032;
+    --color-white: #ffffff;
+    --color-on-accent: #042f2e;
+    --color-accent: #2dd4bf;
+    --color-accent-hover: #5eead4;
+    --color-accent-soft: rgba(45, 212, 191, 0.16);
+    --color-border: rgba(232, 238, 244, 0.12);
+    --color-border-strong: rgba(232, 238, 244, 0.22);
+    --color-page-a: #0c1219;
+    --color-page-b: #111927;
+    --color-page-c: #0f1a26;
+    --color-grid: rgba(232, 238, 244, 0.04);
+    --color-nav-scrolled: rgba(12, 18, 25, 0.92);
+    --color-tabbar-bg: rgba(12, 18, 25, 0.94);
+    --color-card: rgba(21, 32, 50, 0.92);
+    --color-card-strong: rgba(26, 38, 58, 0.96);
+    --color-panel: rgba(21, 32, 50, 0.88);
+    --color-panel-soft: rgba(21, 32, 50, 0.55);
+    --color-menu: rgba(21, 32, 50, 0.98);
+    --color-overlay: rgba(0, 0, 0, 0.55);
+    --color-shadow: rgba(0, 0, 0, 0.35);
+  }
 }
 
 *,
@@ -88,9 +137,9 @@ html {
 body {
   background-color: var(--color-surface);
   background-image:
-    linear-gradient(165deg, #eef3f8 0%, #f5f8fb 42%, #e6eef5 100%),
-    linear-gradient(rgba(15, 28, 46, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 28, 46, 0.035) 1px, transparent 1px);
+    linear-gradient(165deg, var(--color-page-a) 0%, var(--color-page-b) 42%, var(--color-page-c) 100%),
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: auto, 48px 48px, 48px 48px;
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -153,7 +202,7 @@ ul {
   width: auto;
   height: auto;
   padding: 0.75rem 1rem;
-  background: var(--color-white);
+  background: var(--color-elevated);
   border: 2px solid var(--color-accent);
   border-radius: var(--radius);
   font-weight: 500;
@@ -193,12 +242,12 @@ ul {
 
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
 .btn-secondary {
@@ -269,8 +318,8 @@ ul {
   padding: 0.55rem;
   border: 1px solid var(--color-border);
   border-radius: calc(var(--radius) + 2px);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 16px 40px rgba(15, 28, 46, 0.14);
+  background: var(--color-menu);
+  box-shadow: 0 16px 40px var(--color-shadow);
 }
 
 .resume-download-menu--portal {
@@ -316,7 +365,7 @@ ul {
 .resume-download--primary .resume-download-main,
 .resume-download--primary .resume-download-toggle {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   border-color: var(--color-accent);
 }
 
@@ -374,7 +423,7 @@ ul {
   padding: 0.85rem 0.95rem;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--color-card);
   transition:
     border-color var(--transition),
     background var(--transition),
@@ -490,7 +539,7 @@ body.resume-picker-open {
 }
 
 .site-nav.is-scrolled {
-  background: rgba(245, 248, 251, 0.92);
+  background: var(--color-nav-scrolled);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--color-border);
@@ -501,8 +550,8 @@ body.resume-picker-open {
 }
 
 .site-nav:not(.is-scrolled) .nav-cta.btn-primary {
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: #ffffff;
+  color: #0f1c2e;
 }
 
 .site-nav:not(.is-scrolled) .nav-cta.btn-primary:hover {
@@ -731,7 +780,7 @@ body.resume-picker-open {
 
 .hero .btn-primary {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 .hero .btn-secondary {
@@ -823,8 +872,8 @@ body.resume-picker-open {
   padding: 1.1rem 1.15rem;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 10px 30px rgba(15, 28, 46, 0.06);
+  background: var(--color-card);
+  box-shadow: 0 10px 30px var(--color-shadow);
   transition:
     transform var(--transition),
     border-color var(--transition),
@@ -858,7 +907,7 @@ body.resume-picker-open {
 }
 
 .section-alt {
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--color-panel-soft);
 }
 
 .section-tint {
@@ -1184,7 +1233,7 @@ body.resume-picker-open {
   padding: 0.4rem 0.85rem;
   font-size: 0.9rem;
   color: var(--color-ink-soft);
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--color-panel);
   border: 1px solid var(--color-border);
   border-radius: 6px;
 }
@@ -1222,7 +1271,7 @@ body.resume-picker-open {
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--color-panel);
   transition:
     border-color var(--transition),
     transform var(--transition),
@@ -1231,7 +1280,7 @@ body.resume-picker-open {
 
 .featured-card:hover {
   border-color: rgba(15, 118, 110, 0.35);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-card-strong);
   transform: translateY(-3px);
 }
 
@@ -1316,8 +1365,8 @@ body.resume-picker-open {
   overflow: hidden;
   border-radius: calc(var(--radius) + 2px);
   border: 1px solid var(--color-border);
-  background: #f3f6f8;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+  background: var(--color-mist);
+  box-shadow: 0 1px 0 var(--color-shadow);
 }
 
 .project-visual::before {
@@ -1325,13 +1374,12 @@ body.resume-picker-open {
   grid-row: 1;
   display: block;
   height: 1.65rem;
-  background: linear-gradient(180deg, #f8fafb 0%, #eef2f5 100%);
   border-bottom: 1px solid var(--color-border);
   background-image:
     radial-gradient(circle at 0.85rem 50%, #ff5f57 0.28rem, transparent 0.3rem),
     radial-gradient(circle at 1.7rem 50%, #febc2e 0.28rem, transparent 0.3rem),
     radial-gradient(circle at 2.55rem 50%, #28c840 0.28rem, transparent 0.3rem),
-    linear-gradient(180deg, #f8fafb 0%, #eef2f5 100%);
+    linear-gradient(180deg, var(--color-elevated) 0%, var(--color-mist) 100%);
 }
 
 .project-visual img {
@@ -1341,7 +1389,7 @@ body.resume-picker-open {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  background: #fff;
+  background: var(--color-elevated);
 }
 
 .project-visual--icon {
@@ -1396,13 +1444,20 @@ body.resume-picker-open {
 }
 
 .project-status--released {
-  color: #0f766e;
-  background: rgba(15, 118, 110, 0.12);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 
 .project-status--in-progress {
-  color: #9a3412;
-  background: rgba(234, 88, 12, 0.12);
+  color: #c2410c;
+  background: rgba(234, 88, 12, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .project-status--in-progress {
+    color: #fdba74;
+    background: rgba(251, 146, 60, 0.16);
+  }
 }
 
 .project-status--academic {
@@ -1501,7 +1556,7 @@ body.resume-picker-open {
 }
 
 .contact-form-panel {
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--color-panel);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 1.75rem;
@@ -1532,7 +1587,7 @@ body.resume-picker-open {
   padding: 0.75rem 0.9rem;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius);
-  background: var(--color-white);
+  background: var(--color-elevated);
   color: var(--color-ink);
   transition: border-color var(--transition);
 }
@@ -1608,7 +1663,7 @@ body.resume-picker-open {
   border-top: 1px solid var(--color-border);
   font-size: 0.88rem;
   color: var(--color-muted);
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--color-panel-soft);
 }
 
 .footer-main {
@@ -1661,7 +1716,7 @@ body.resume-picker-open {
   height: 2.75rem;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--color-menu);
   color: var(--color-ink-soft);
   box-shadow: 0 8px 24px rgba(15, 28, 46, 0.12);
   cursor: pointer;
@@ -1827,11 +1882,11 @@ body.resume-picker-open {
     min-height: var(--tabbar-h);
     padding: 0.35rem 0.25rem;
     padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
-    background: rgba(245, 248, 251, 0.94);
+    background: var(--color-tabbar-bg);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-top: 1px solid var(--color-border);
-    box-shadow: 0 -10px 28px rgba(15, 28, 46, 0.08);
+    box-shadow: 0 -10px 28px var(--color-shadow);
     animation: tabbarIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -1865,6 +1920,8 @@ body.resume-picker-open {
     line-height: 1.1;
     cursor: pointer;
     text-decoration: none;
+    -webkit-appearance: none;
+    appearance: none;
     transition:
       color 0.2s ease,
       background 0.2s ease,
@@ -1900,17 +1957,12 @@ body.resume-picker-open {
     transform: scale(1.08);
   }
 
-  .mobile-tab--contact.is-active {
-    color: var(--color-white);
-    background: var(--color-accent);
-  }
-
   .mobile-sheet-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 96;
-    background: rgba(15, 28, 46, 0.42);
+    background: var(--color-overlay);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1982,7 +2034,7 @@ body.resume-picker-open {
     padding: 0.75rem 0.9rem;
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.75);
+    background: var(--color-panel);
     font-weight: 500;
     color: var(--color-ink-soft);
     transition:
@@ -2009,7 +2061,7 @@ body.resume-picker-open {
     position: fixed;
     inset: 0;
     z-index: 110;
-    background: rgba(15, 28, 46, 0.45);
+    background: var(--color-overlay);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

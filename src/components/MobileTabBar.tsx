@@ -141,7 +141,7 @@ export default function MobileTabBar() {
             <a
               key={tab.id}
               href={tab.href}
-              className={`mobile-tab${isActive ? ' is-active' : ''}${tab.id === 'contact' ? ' mobile-tab--contact' : ''}`}
+              className={`mobile-tab${isActive ? ' is-active' : ''}`}
               aria-current={isActive ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();
