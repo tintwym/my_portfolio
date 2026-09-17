@@ -3,6 +3,7 @@ import Reveal from './Reveal';
 
 const STATUS_LABELS: Record<ProjectStatus, string> = {
   released: 'Released',
+  'live-demo': 'Live demo',
   'in-progress': 'In progress',
   academic: 'Academic',
 };

@@ -1495,6 +1495,11 @@ body.resume-picker-open {
   background: var(--color-accent-soft);
 }
 
+.project-status--live-demo {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
 .project-status--in-progress {
   color: #c2410c;
   background: rgba(234, 88, 12, 0.14);

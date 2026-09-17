@@ -128,7 +128,7 @@ export const experience = {
       bullets: [
         {
           label: 'Home Mart',
-          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. Live at home-mart-mm.vercel.app.',
+          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. Live demo available (still iterating) at home-mart-mm.vercel.app.',
         },
         {
           label: 'Novora HRMS',
@@ -136,11 +136,11 @@ export const experience = {
         },
         {
           label: 'Event Planner',
-          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. Live at meridian-atelier-club.vercel.app.',
+          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. Live demo available (still iterating) at meridian-atelier-club.vercel.app.',
         },
         {
           label: 'SpiceRoute',
-          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live at spiceroute-recipe.vercel.app.',
+          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live demo available (still iterating) at spiceroute-recipe.vercel.app.',
         },
       ],
     },
@@ -296,7 +296,7 @@ export const skills = {
   ],
 } as const;
 
-export type ProjectStatus = 'released' | 'in-progress' | 'academic';
+export type ProjectStatus = 'released' | 'live-demo' | 'in-progress' | 'academic';
 
 export type ProjectItem = {
   name: string;
@@ -353,10 +353,10 @@ export const projects = {
           actions:
             'Built a Flutter client (web and mobile) with Supabase for authentication and data, plus a FastAPI layer for AI recipe generation, streaming chat, and internationalisation.',
           outcomes:
-            'Shipped a live web app with a curated catalogue, rate limits, and OpenAI-compatible providers (Groq, OpenAI, and Ollama).',
+            'Live demo available with catalogue, rate limits, and OpenAI-compatible providers; still iterating on polish and features.',
           href: 'https://github.com/tintwym/spiceroute-backend',
           demo: 'https://spiceroute-recipe.vercel.app/',
-          status: 'released',
+          status: 'live-demo',
         },
         {
           name: 'Novora — HRMS System',
@@ -382,10 +382,10 @@ export const projects = {
           actions:
             'Built Spring Boot APIs and React (TypeScript) interfaces for catalogue, inventory-minded admin, and checkout-adjacent flows.',
           outcomes:
-            'Replaced manual tracking with automated stock-oriented workflows and a guided commerce UI.',
+            'Live demo available for recruiters to explore; product features are still being refined.',
           href: 'https://github.com/tintwym/home_mart_backend',
           demo: 'https://home-mart-mm.vercel.app/',
-          status: 'released',
+          status: 'live-demo',
         },
         {
           name: 'Event Planner',
@@ -396,10 +396,11 @@ export const projects = {
             'Villa and hotel hosts needed clearer planning for weddings, dinners, and activities, including costing, timelines, and proposal handoff.',
           actions:
             'Built a React and Vite planner with day timelines, conflict detection, PDF and ICS export, and an Expo companion. Express and Gemini assist with weather and mood boards.',
-          outcomes: 'Delivered an end-to-end planning flow from catalogue browse to printable proposals.',
+          outcomes:
+            'Live demo available end to end; polishing and feature depth are still in progress.',
           href: 'https://github.com/tintwym/event-planner',
           demo: 'https://meridian-atelier-club.vercel.app/',
-          status: 'released',
+          status: 'live-demo',
         },
       ] satisfies ProjectItem[],
     },
