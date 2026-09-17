@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { contact, site } from '@/data/content';
+import Reveal from './Reveal';
 
 const RAW_FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
 const FORMSPREE_ID =
@@ -117,7 +118,7 @@ export default function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className="section-inner">
-        <div className="contact-layout">
+        <Reveal className="contact-layout">
           <div className="contact-info">
             <p className="section-kicker">{contact.kicker}</p>
             <h2 id="contact-heading" className="section-title">
@@ -203,7 +204,7 @@ export default function Contact() {
               ) : null}
             </form>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

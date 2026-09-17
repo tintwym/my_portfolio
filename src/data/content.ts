@@ -106,7 +106,7 @@ export const about = {
     },
     {
       title: 'Career focus',
-      body: 'Backend and API engineering (REST, authentication, persistence), service integration, and modern front ends in React and TypeScript—plus mobile when the product needs it. I care about testability, clear documentation, and delivery that the next developer can extend.',
+      body: 'As a full-stack developer, I work end to end—APIs and data on the server, React and TypeScript interfaces on the client, and mobile when the product needs it. I care about clean, maintainable code, clear production delivery, and handoffs the next developer can trust and extend.',
     },
     {
       title: 'Core strengths',

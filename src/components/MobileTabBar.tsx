@@ -7,6 +7,7 @@ import {
   mobileMoreLinks,
   mobileTabs,
 } from '@/data/content';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToHash } from '@/utils/scroll';
 
 const SECTION_IDS = [
@@ -17,7 +18,7 @@ const SECTION_IDS = [
   'skills',
   'projects',
   'contact',
-];
+] as const;
 
 type TabIconProps = { active?: boolean };
 
@@ -76,35 +77,14 @@ const TAB_ICONS = {
 } as const;
 
 export default function MobileTabBar() {
-  const [activeId, setActiveId] = useState('home');
+  const scrollActiveId = useActiveSection(SECTION_IDS);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const activeId = pinnedId ?? scrollActiveId;
   const [moreOpen, setMoreOpen] = useState(false);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const moreActive = (MOBILE_MORE_SECTION_IDS as readonly string[]).includes(activeId);
-
-  useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!elements.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-30% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el!));
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('mobile-sheet-open', moreOpen);
@@ -138,13 +118,17 @@ export default function MobileTabBar() {
   }, [moreOpen]);
 
   const handleTabClick = (href: string) => {
+    setPinnedId(href.slice(1));
     setMoreOpen(false);
     scrollToHash(href);
+    window.setTimeout(() => setPinnedId(null), 900);
   };
 
   const handleMoreLink = (href: string) => {
+    setPinnedId(href.slice(1));
     setMoreOpen(false);
     scrollToHash(href);
+    window.setTimeout(() => setPinnedId(null), 900);
   };
 
   return (
@@ -164,7 +148,9 @@ export default function MobileTabBar() {
                 handleTabClick(tab.href);
               }}
             >
-              <Icon active={isActive} />
+              <span className="mobile-tab-icon">
+                <Icon active={isActive} />
+              </span>
               <span>{tab.label}</span>
             </a>
           );
@@ -178,7 +164,9 @@ export default function MobileTabBar() {
           aria-controls="mobile-more-sheet"
           onClick={() => setMoreOpen((v) => !v)}
         >
-          <IconMore active={moreOpen || moreActive} />
+          <span className="mobile-tab-icon">
+            <IconMore active={moreOpen || moreActive} />
+          </span>
           <span>More</span>
         </button>
       </nav>
@@ -227,7 +215,7 @@ export default function MobileTabBar() {
           })}
         </ul>
         <div className="mobile-sheet-cv">
-          <ResumeDownload variant="mobile-secondary" label="Download CV" />
+          <ResumeDownload variant="mobile-list" />
         </div>
       </div>
     </>
