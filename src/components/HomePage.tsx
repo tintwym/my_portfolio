@@ -8,7 +8,7 @@ import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import Highlights from '@/components/Highlights';
-import MobileCta from '@/components/MobileCta';
+import MobileTabBar from '@/components/MobileTabBar';
 import Navbar from '@/components/Navbar';
 import Projects from '@/components/Projects';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -60,7 +60,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
-      <MobileCta />
+      <MobileTabBar />
       <ScrollToTop />
     </>
   );

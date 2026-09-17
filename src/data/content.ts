@@ -81,6 +81,21 @@ export const navLinks = [
   { href: '#contact', label: 'Contact' },
 ] as const;
 
+export const mobileTabs = [
+  { id: 'home', href: '#home', label: 'Home' },
+  { id: 'about', href: '#about', label: 'About' },
+  { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
+] as const;
+
+export const mobileMoreLinks = [
+  { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
+  { href: '#skills', label: 'Skills' },
+] as const;
+
+export const MOBILE_MORE_SECTION_IDS = ['experience', 'education', 'skills'] as const;
+
 export const about = {
   kicker: 'About',
   title: 'Professional summary',

@@ -1,16 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { navLinks, site } from '@/data/content';
 import { scrollToHash } from '@/utils/scroll';
 
 const SECTION_IDS = ['home', ...navLinks.map((l) => l.href.slice(1))];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('home');
-  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,44 +40,20 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    document.body.classList.toggle('nav-open', menuOpen);
-    return () => document.body.classList.remove('nav-open');
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) {
-        setMenuOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    const onResize = () => {
-      if (window.innerWidth > 768 && menuOpen) setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [menuOpen]);
-
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     scrollToHash(href);
-    setMenuOpen(false);
   };
 
   return (
     <nav
-      className={`site-nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}
+      className={`site-nav${scrolled ? ' is-scrolled' : ''}`}
       aria-label="Main navigation"
     >
       <a href="#home" className="nav-logo" onClick={(e) => handleNavClick(e, '#home')}>
         {site.name}
       </a>
-      <ul className={`nav-links${menuOpen ? ' is-open' : ''}`} id="nav-menu">
+      <ul className="nav-links" id="nav-menu">
         {navLinks.map((link) => {
           const id = link.href.slice(1);
           const isActive = activeId === id;
@@ -105,19 +79,6 @@ export default function Navbar() {
         >
           Contact me
         </a>
-        <button
-          type="button"
-          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-          ref={toggleRef}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="nav-menu"
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span className="bar" aria-hidden="true" />
-          <span className="bar" aria-hidden="true" />
-          <span className="bar" aria-hidden="true" />
-        </button>
       </div>
     </nav>
   );
