@@ -2,6 +2,7 @@ export const site = {
   name: 'Tint Wai Yan Min',
   knownAs: 'Andrew',
   title: 'Full-Stack Developer · APIs, React & systems',
+  bestFit: 'Best fit: full-stack roles with Spring Boot + React (TypeScript).',
   location: 'Open to opportunities · Singapore',
   availability: 'Available for full-time roles',
   tagline:
@@ -127,7 +128,7 @@ export const experience = {
       bullets: [
         {
           label: 'Home Mart',
-          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. (In progress)',
+          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. Live at home-mart-mm.vercel.app.',
         },
         {
           label: 'Novora HRMS',
@@ -135,11 +136,11 @@ export const experience = {
         },
         {
           label: 'Event Planner',
-          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. (In progress)',
+          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. Live at meridian-atelier-club.vercel.app.',
         },
         {
           label: 'SpiceRoute',
-          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live at spiceroute-recipe.vercel.app. (In progress)',
+          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live at spiceroute-recipe.vercel.app.',
         },
       ],
     },
@@ -355,7 +356,7 @@ export const projects = {
             'Shipped a live web app with a curated catalogue, rate limits, and OpenAI-compatible providers (Groq, OpenAI, and Ollama).',
           href: 'https://github.com/tintwym/spiceroute-backend',
           demo: 'https://spiceroute-recipe.vercel.app/',
-          status: 'in-progress',
+          status: 'released',
         },
         {
           name: 'Novora — HRMS System',
@@ -384,7 +385,7 @@ export const projects = {
             'Replaced manual tracking with automated stock-oriented workflows and a guided commerce UI.',
           href: 'https://github.com/tintwym/home_mart_backend',
           demo: 'https://home-mart-mm.vercel.app/',
-          status: 'in-progress',
+          status: 'released',
         },
         {
           name: 'Event Planner',
@@ -398,7 +399,7 @@ export const projects = {
           outcomes: 'Delivered an end-to-end planning flow from catalogue browse to printable proposals.',
           href: 'https://github.com/tintwym/event-planner',
           demo: 'https://meridian-atelier-club.vercel.app/',
-          status: 'in-progress',
+          status: 'released',
         },
       ] satisfies ProjectItem[],
     },
