@@ -87,19 +87,24 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 }
 
 function ProjectActions({ project }: { project: ProjectItem }) {
+  const repoUrl = project.href?.trim();
   const demoUrl = project.demo?.trim();
   const isMobileOnly = project.demoUnavailable === 'mobile';
 
+  if (!repoUrl && !demoUrl && !isMobileOnly) return null;
+
   return (
     <div className="project-actions">
-      <a
-        className="btn btn-secondary"
-        href={project.href}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        View on GitHub
-      </a>
+      {repoUrl ? (
+        <a
+          className="btn btn-secondary"
+          href={repoUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          View on GitHub
+        </a>
+      ) : null}
       {demoUrl ? (
         <a
           className="btn btn-primary"
@@ -113,15 +118,11 @@ function ProjectActions({ project }: { project: ProjectItem }) {
         <span
           className="btn btn-mobile"
           aria-disabled="true"
-          title="Native mobile app — no public web demo. Source and screenshots on GitHub."
+          title="Native mobile app — no public web demo"
         >
           Mobile app
         </span>
-      ) : (
-        <span className="btn btn-primary is-disabled" aria-disabled="true" title="Demo URL coming soon">
-          Live website
-        </span>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -174,27 +175,6 @@ export default function Projects() {
             {projects.title}
           </h2>
         </header>
-
-        {projects.featured?.length ? (
-          <Reveal className="featured-strip">
-            <p className="featured-label">Featured</p>
-            <div className="featured-grid">
-              {projects.featured.map((item) => (
-                <a
-                  key={item.name}
-                  className="featured-card"
-                  href={item.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span className="featured-tag">{item.tag}</span>
-                  <span className="featured-name">{item.name}</span>
-                  <span className="featured-why">{item.why}</span>
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        ) : null}
 
         <div className="project-groups">
           {projects.groups.map((group) => (

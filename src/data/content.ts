@@ -5,6 +5,8 @@ export const site = {
   bestFit: 'Best fit: full-stack roles with Spring Boot + React (TypeScript).',
   location: 'Open to opportunities · Singapore',
   availability: 'Available for full-time roles',
+  heroLead:
+    'Building reliable APIs and product-facing UIs—open to full-stack roles in Singapore.',
   tagline:
     'Full-stack developer with commercial experience in Laravel and Vue, plus recent delivery in Java Spring Boot, React (TypeScript), Python FastAPI, and Flutter—shipping reliable APIs, clear contracts, and product-facing experiences.',
   email: 'tintwaiyanmin.sg@gmail.com',
@@ -68,25 +70,24 @@ export const highlights = {
   items: [
     { value: '3+ years', label: 'Production delivery' },
     { value: 'NUS ISS', label: 'Graduate Diploma' },
-    { value: 'Singapore', label: 'Open to opportunities' },
-    { value: 'Spring · React · FastAPI', label: 'Recent stack focus' },
+    { value: 'SSMC', label: 'Singapore internship' },
+    { value: 'Spring · React · Next.js', label: 'Recent stack focus' },
   ],
 } as const;
 
 export const navLinks = [
-  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
+  { href: '#about', label: 'About' },
   { href: '#education', label: 'Education' },
   { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
 ] as const;
 
 export const mobileTabs = [
   { id: 'home', href: '#home', label: 'Home' },
-  { id: 'about', href: '#about', label: 'About' },
-  { id: 'experience', href: '#experience', label: 'Exp' },
   { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'experience', href: '#experience', label: 'Exp' },
+  { id: 'about', href: '#about', label: 'About' },
   { id: 'contact', href: '#contact', label: 'Contact' },
 ] as const;
 
@@ -96,11 +97,11 @@ export const about = {
   blocks: [
     {
       title: 'Who I am',
-      body: 'I am a full-stack developer with over three years of experience building production web systems, including work at a Japan-facing product company. I also completed a software engineering internship at SSMC focused on Python ETL and cloud DevOps, and hold a Graduate Diploma in Systems Analysis from NUS. I translate business goals into maintainable services, integration contracts, and polished interfaces.',
+      body: 'I am a full-stack developer with over three years of production experience, including work at a Japan-facing product company, a software engineering internship at SSMC (Python ETL and cloud DevOps), and a Graduate Diploma in Systems Analysis from NUS. I translate business goals into maintainable services, clear API contracts, and polished interfaces.',
     },
     {
       title: 'Career focus',
-      body: 'As a full-stack developer, I work end to end—APIs and data on the server, React and TypeScript interfaces on the client, and mobile when the product needs it. I care about clean, maintainable code, clear production delivery, and handoffs the next developer can trust and extend.',
+      body: 'I work end to end—APIs and data on the server, React and TypeScript on the client, and mobile when the product needs it. I care about maintainable code, reliable delivery, and handoffs the next developer can trust.',
     },
     {
       title: 'Core strengths',
@@ -112,7 +113,7 @@ export const about = {
     },
     {
       title: 'Industry expertise',
-      body: 'Enterprise data integration (SSMC), e-commerce and grocery operations, HR workflows, hospitality event planning, and AI-assisted content products—using Spring Boot, FastAPI, Laravel, React, Vue, or Flutter depending on the product.',
+      body: 'Enterprise data integration (SSMC), electronics and grocery e-commerce, HR workflows, hospitality event planning, and AI-assisted product experiences—using Spring Boot, FastAPI, Laravel, React, Next.js, Vue, or Flutter depending on the product.',
     },
   ],
 } as const;
@@ -123,24 +124,20 @@ export const experience = {
   roles: [
     {
       title: 'Full-stack engineer — freelance and product projects',
-      meta: 'Home Mart · Novora HRMS · Event Planner · SpiceRoute · freelance / remote',
+      meta: 'Pixel Tech · Home Mart · Novora HRMS · Event Planner · SpiceRoute · freelance / remote',
       period: 'Sep 2025 – Present',
       bullets: [
         {
-          label: 'Home Mart',
-          text: 'Spring Boot and React (TypeScript) grocery and commerce system—inventory, admin, and checkout-adjacent flows for shop operations. Live demo available (still iterating) at home-mart-mm.vercel.app.',
+          label: 'Commerce',
+          text: 'Shipped Pixel Tech and Home Mart end to end—Spring Boot APIs, TypeScript storefronts, inventory/admin flows, and checkout-adjacent paths.',
         },
         {
-          label: 'Novora HRMS',
-          text: 'Java services and React (TypeScript) HR product for attendance, leave, and employee workflows, with modular API and UI boundaries. (In progress)',
+          label: 'Products',
+          text: 'Built Novora HRMS workflows, an Event Planner with PDF/ICS export, and SpiceRoute (Flutter + FastAPI) for AI-assisted recipes.',
         },
         {
-          label: 'Event Planner',
-          text: 'React and TypeScript (Vite) villa and hotel planner with Express and an Expo companion—timelines, conflict detection, PDF/ICS export, and proposal handoff. Live demo available (still iterating) at meridian-atelier-club.vercel.app.',
-        },
-        {
-          label: 'SpiceRoute',
-          text: 'Flutter app with Supabase for auth and data, FastAPI for AI recipe generation and streaming chat, plus internationalisation. Live demo available (still iterating) at spiceroute-recipe.vercel.app.',
+          label: 'Delivery',
+          text: 'Owned schema-to-UI slices with public demos for recruiter review; details live in the Projects section.',
         },
       ],
     },
@@ -173,20 +170,12 @@ export const experience = {
       period: 'Aug 2024 – Feb 2025',
       bullets: [
         {
-          label: 'Focus',
+          label: 'Curriculum',
           text: 'Systems analysis, software engineering, databases, web and Android development, and DevOps practices.',
         },
         {
-          label: 'Shopping Cart',
-          text: 'Team full-stack commerce slice—Spring Boot APIs (security and JWT) and a React storefront for catalogue, cart, and checkout UI.',
-        },
-        {
-          label: 'MovieVerse',
-          text: 'Spring Boot services coordinated with Kotlin and Python components and a React discovery UI across repositories.',
-        },
-        {
-          label: 'Memory Game',
-          text: 'Kotlin Android client with a C# backend for game and session APIs.',
+          label: 'Cohort delivery',
+          text: 'Shipped team full-stack projects across Spring Boot, React, Kotlin, and C#—see MovieVerse and Memory Game under Projects.',
         },
       ],
     },
@@ -235,13 +224,13 @@ export const education = {
   certifications: {
     degree: 'Certifications and continuing education',
     school: 'Selected highlights',
-    detail: 'Certificates and verification details are available on request or summarised on my CV.',
+    detail: 'Issuer details and verification links are on my CV.',
     list: [
-      { name: 'Web Application Development', meta: 'Professional certificate' },
-      { name: 'Android Application Development', meta: 'Professional certificate' },
-      { name: 'Agile Software Delivery', meta: 'Professional certificate' },
-      { name: 'Machine Learning', meta: 'Professional certificate' },
-      { name: 'Amazon DevOps', meta: 'Professional certificate' },
+      { name: 'Web Application Development', meta: 'Certificate' },
+      { name: 'Android Application Development', meta: 'Certificate' },
+      { name: 'Agile Software Delivery', meta: 'Certificate' },
+      { name: 'Machine Learning', meta: 'Certificate' },
+      { name: 'Amazon DevOps', meta: 'Certificate' },
     ],
   },
 } as const;
@@ -252,7 +241,7 @@ export const skills = {
   groups: [
     {
       title: 'Frontend',
-      items: ['React', 'TypeScript', 'Vue.js', 'JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter'],
+      items: ['React', 'Next.js', 'TypeScript', 'Vue.js', 'JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter'],
     },
     {
       title: 'Backend',
@@ -307,7 +296,7 @@ export type ProjectItem = {
   problem: string;
   actions: string;
   outcomes: string;
-  href: string;
+  href?: string; // Public GitHub URL — leave empty if repo is private/unavailable
   demo?: string; // Live site URL (e.g. Vercel) — leave empty until deployed
   demoUnavailable?: 'mobile'; // Native app with no web demo (e.g. Android, Flutter)
   status?: ProjectStatus;
@@ -316,26 +305,6 @@ export type ProjectItem = {
 export const projects = {
   kicker: 'Projects',
   title: 'Selected work',
-  featured: [
-    {
-      name: 'SpiceRoute',
-      why: 'Flutter recipe app with Supabase, AI generation, and a live web demo.',
-      href: 'https://github.com/tintwym/spiceroute-backend',
-      tag: 'Flutter · Supabase · AI',
-    },
-    {
-      name: 'Novora HRMS',
-      why: 'Java and React TypeScript HR workflows with clear API and UI boundaries.',
-      href: 'https://github.com/tintwym/novora_backend',
-      tag: 'Java · React (TS)',
-    },
-    {
-      name: 'Home Mart',
-      why: 'Spring Boot commerce and inventory flows for real shop operations.',
-      href: 'https://github.com/tintwym/home_mart_backend',
-      tag: 'Spring Boot · React (TS)',
-    },
-  ],
   groups: [
     {
       id: 'personal',
@@ -343,6 +312,21 @@ export const projects = {
       blurb:
         'Product and client-facing work outside the NUS cohort. Stacks below match the public GitHub repositories.',
       items: [
+        {
+          name: 'Pixel Tech',
+          tag: 'Spring Boot · Next.js (TypeScript) · Electronics commerce',
+          image: '/images/pixel-tech.png',
+          imageAlt: 'Pixel Tech electronics storefront with hero carousel, product catalogue, and Yangon delivery focus',
+          problem:
+            'Electronics retailers needed a modern catalogue-to-checkout flow for phones, laptops, and accessories with local delivery and smarter product recommendations.',
+          actions:
+            'Built Spring Boot APIs on Neon PostgreSQL with JWT auth and Stripe checkout, a Next.js TypeScript storefront with AI smart bundles, plus admin and iOS companion apps.',
+          outcomes:
+            'Public demo covers catalogue, cart, and commerce journeys for recruiter walkthrough.',
+          href: 'https://github.com/tintwym/pixel-tech-backend',
+          demo: 'https://pixel-tech-mm.vercel.app/',
+          status: 'live-demo',
+        },
         {
           name: 'SpiceRoute — Recipe AI Generator',
           tag: 'Flutter · Supabase · FastAPI · AI / LLM',
@@ -353,8 +337,8 @@ export const projects = {
           actions:
             'Built a Flutter client (web and mobile) with Supabase for authentication and data, plus a FastAPI layer for AI recipe generation, streaming chat, and internationalisation.',
           outcomes:
-            'Live demo available with catalogue, rate limits, and OpenAI-compatible providers; still iterating on polish and features.',
-          href: 'https://github.com/tintwym/spiceroute-backend',
+            'Public demo includes catalogue, rate limits, and OpenAI-compatible provider support.',
+          href: 'https://github.com/tintwym/spiceroute-flutter',
           demo: 'https://spiceroute-recipe.vercel.app/',
           status: 'live-demo',
         },
@@ -367,7 +351,7 @@ export const projects = {
             'HR teams needed a clearer digital layer for employee records, leave and attendance-style workflows, and day-to-day visibility.',
           actions:
             'Built Java services and a React (TypeScript) front end with modular API boundaries and maintainable UI state.',
-          outcomes: 'Delivered a client-ready HR slice suitable for ongoing iteration across web workflows.',
+          outcomes: 'HR workflow slice is live for review while features continue to expand.',
           href: 'https://github.com/tintwym/novora_backend',
           demo: 'https://novora-hrms.vercel.app/',
           status: 'in-progress',
@@ -382,7 +366,7 @@ export const projects = {
           actions:
             'Built Spring Boot APIs and React (TypeScript) interfaces for catalogue, inventory-minded admin, and checkout-adjacent flows.',
           outcomes:
-            'Live demo available for recruiters to explore; product features are still being refined.',
+            'Public demo lets recruiters explore catalogue and operations flows.',
           href: 'https://github.com/tintwym/home_mart_backend',
           demo: 'https://home-mart-mm.vercel.app/',
           status: 'live-demo',
@@ -397,8 +381,8 @@ export const projects = {
           actions:
             'Built a React and Vite planner with day timelines, conflict detection, PDF and ICS export, and an Expo companion. Express and Gemini assist with weather and mood boards.',
           outcomes:
-            'Live demo available end to end; polishing and feature depth are still in progress.',
-          href: 'https://github.com/tintwym/event-planner',
+            'End-to-end planner demo is public, including export and timeline flows.',
+          href: 'https://github.com/tintwym/meridian_client',
           demo: 'https://meridian-atelier-club.vercel.app/',
           status: 'live-demo',
         },
@@ -411,21 +395,6 @@ export const projects = {
         'Collaborative academic delivery at NUS ISS—team repositories, API contracts, and full-stack features.',
       items: [
         {
-          name: 'Shopping Cart',
-          tag: 'Java · Spring Boot · React · E-commerce',
-          image: '/images/shopping-cart.png',
-          imageAlt: 'Aura Fresh grocery app on phone with product grid and add-to-cart actions',
-          problem:
-            'Multi-user browse, cart, and checkout flows needed to avoid data conflicts and stay reliable under concurrent use.',
-          actions:
-            'Implemented Spring Boot APIs with careful persistence and error handling, and a React client for catalogue and cart journeys (JWT and security in the team stack).',
-          outcomes:
-            'Achieved stable concurrent cart and catalogue behaviour in cohort testing, with clearer service boundaries.',
-          href: 'https://github.com/tintwym/shopping-cart-backend',
-          demo: 'https://aura-fresh-market.vercel.app/',
-          status: 'academic',
-        },
-        {
           name: 'MovieVerse',
           tag: 'Spring Boot · Kotlin · Python · React',
           image: '/images/movieverse.png',
@@ -436,7 +405,7 @@ export const projects = {
             'Contributed Spring Boot services and coordinated with Kotlin and Python components and React clients.',
           outcomes: 'Gained polyglot integration practice with clearer cross-repository API alignment.',
           href: 'https://github.com/tintwym/movie_verse_backend',
-          demo: 'https://movie-verse-nus-iss.vercel.app/',
+          demo: '',
           status: 'academic',
         },
         {

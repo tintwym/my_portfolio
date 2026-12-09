@@ -7,17 +7,17 @@ import { scrollToHash } from '@/utils/scroll';
 
 const SECTION_IDS = [
   'home',
-  'about',
+  'projects',
   'experience',
+  'about',
   'education',
   'skills',
-  'projects',
   'contact',
 ] as const;
 
-/** Keep Exp highlighted while scrolling Education / Skills (between Exp and Projects). */
+/** Keep About highlighted while scrolling Education / Skills. */
 function resolveTabId(sectionId: string) {
-  if (sectionId === 'education' || sectionId === 'skills') return 'experience';
+  if (sectionId === 'education' || sectionId === 'skills') return 'about';
   return sectionId;
 }
 

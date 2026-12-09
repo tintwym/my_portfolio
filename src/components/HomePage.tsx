@@ -52,11 +52,11 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Highlights />
-        <About />
+        <Projects />
         <Experience />
+        <About />
         <Education />
         <Skills />
-        <Projects />
         <Contact />
       </main>
       <Footer />
