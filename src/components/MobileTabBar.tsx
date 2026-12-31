@@ -1,23 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { mobileTabs } from '@/data/content';
+import { mobileTabs, navLinks } from '@/data/content';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToHash } from '@/utils/scroll';
 
-const SECTION_IDS = [
-  'home',
-  'projects',
-  'experience',
-  'about',
-  'education',
-  'skills',
-  'contact',
-] as const;
+const SECTION_IDS = ['home', ...navLinks.map((l) => l.href.slice(1)), 'contact'] as const;
 
-/** Keep About highlighted while scrolling Education / Skills. */
+/** Sections without their own tab highlight the neighbouring tab. */
 function resolveTabId(sectionId: string) {
-  if (sectionId === 'education' || sectionId === 'skills') return 'about';
+  if (sectionId === 'skills') return 'experience';
+  if (sectionId === 'education') return 'about';
   return sectionId;
 }
 

@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 
 export default function Education() {
   return (
-    <section id="education" className="section" aria-labelledby="education-heading">
+    <section id="education" className="section section-alt" aria-labelledby="education-heading">
       <div className="section-inner">
         <header className="section-header">
           <p className="section-kicker">{education.kicker}</p>
@@ -20,15 +20,10 @@ export default function Education() {
             </article>
           ))}
           <article className="education-item education-item-span">
-            <h3 className="education-degree">{education.certifications.degree}</h3>
-            <p className="education-school">{education.certifications.school}</p>
-            <p className="education-detail">{education.certifications.detail}</p>
-            <ul className="cert-list">
+            <h3 className="education-degree">{education.certifications.title}</h3>
+            <ul className="skill-chips cert-list">
               {education.certifications.list.map((cert) => (
-                <li key={cert.name}>
-                  <strong>{cert.name}</strong>{' '}
-                  <span className="cert-meta">{cert.meta}</span>
-                </li>
+                <li key={cert}>{cert}</li>
               ))}
             </ul>
           </article>

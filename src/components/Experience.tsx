@@ -5,7 +5,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="section section-alt"
+      className="section"
       aria-labelledby="experience-heading"
     >
       <div className="section-inner">
@@ -17,7 +17,7 @@ export default function Experience() {
         </header>
         <div className="experience-list">
           {experience.roles.map((role) => (
-            <Reveal key={role.title}>
+            <Reveal key={role.period}>
               <article className="experience-item">
                 <header className="experience-head">
                   <div>

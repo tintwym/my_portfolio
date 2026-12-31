@@ -1,161 +1,94 @@
-import { projects, type ProjectItem, type ProjectStatus } from '@/data/content';
+import { projects, type CompactProject, type FeaturedProject } from '@/data/content';
 import Reveal from './Reveal';
 
-const STATUS_LABELS: Record<ProjectStatus, string> = {
-  released: 'Released',
-  'live-demo': 'Live demo',
-  'in-progress': 'In progress',
-  academic: 'Academic',
-};
-
-function ProjectIcon({ type }: { type: ProjectItem['icon'] }) {
-  const common = {
-    width: 48,
-    height: 48,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.5,
-    'aria-hidden': true as const,
-  };
-
-  if (type === 'calendar') {
-    return (
-      <svg {...common}>
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18" />
-        <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
-      </svg>
-    );
-  }
-
-  if (type === 'recipe') {
-    return (
-      <svg {...common}>
-        <path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2z" />
-        <path d="M14 2v5h5" />
-        <path d="M8 13h8M8 17h5" />
-      </svg>
-    );
-  }
-
-  if (type === 'game') {
-    return (
-      <svg {...common}>
-        <rect x="2" y="6" width="20" height="12" rx="2" />
-        <path d="M6 12h4M8 10v4" />
-        <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none" />
-        <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg {...common}>
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
-  );
-}
-
-function ProjectVisual({ project }: { project: ProjectItem }) {
-  if (project.icon) {
-    return (
-      <div className="project-visual project-visual--icon" aria-hidden="true">
-        <ProjectIcon type={project.icon === true ? 'people' : project.icon} />
-      </div>
-    );
-  }
-
-  if (!project.image || !project.imageAlt) return null;
-
-  return (
-    <div className="project-visual">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={project.image}
-        width={690}
-        height={390}
-        alt={project.imageAlt}
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  );
-}
-
-function ProjectActions({ project }: { project: ProjectItem }) {
-  const repoUrl = project.href?.trim();
-  const demoUrl = project.demo?.trim();
-  const isMobileOnly = project.demoUnavailable === 'mobile';
-
-  if (!repoUrl && !demoUrl && !isMobileOnly) return null;
+function ProjectActions({
+  project,
+  compact = false,
+}: {
+  project: FeaturedProject | CompactProject;
+  compact?: boolean;
+}) {
+  const demoUrl = project.demoOffline ? undefined : project.demo;
 
   return (
     <div className="project-actions">
-      {repoUrl ? (
-        <a
-          className="btn btn-secondary"
-          href={repoUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          View on GitHub
-        </a>
-      ) : null}
       {demoUrl ? (
         <a
-          className="btn btn-primary"
+          className={compact ? 'project-link project-link--primary' : 'btn btn-primary'}
           href={demoUrl}
           rel="noopener noreferrer"
           target="_blank"
+          aria-label={`${project.name} live demo`}
         >
-          Live website
+          Live demo
         </a>
-      ) : isMobileOnly ? (
-        <span
-          className="btn btn-mobile"
-          aria-disabled="true"
-          title="Native mobile app — no public web demo"
-        >
-          Mobile app
-        </span>
       ) : null}
+      <ul className="project-repos" aria-label={`${project.name} code on GitHub`}>
+        {project.repos.length > 1 ? (
+          <li className="project-repos-label" aria-hidden="true">
+            Code:
+          </li>
+        ) : null}
+        {project.repos.map((link) => (
+          <li key={link.href}>
+            <a
+              className="project-link"
+              href={link.href}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={`${project.name} ${link.label} on GitHub`}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function ProjectCard({ project, delay }: { project: ProjectItem; delay: number }) {
+function FeaturedCard({ project }: { project: FeaturedProject }) {
   return (
-    <Reveal delay={delay}>
+    <Reveal>
       <article className="project-item">
-        <ProjectVisual project={project} />
-        <div className="project-meta-row">
-          <span className="project-tag">{project.tag}</span>
-          {project.status ? (
-            <span className={`project-status project-status--${project.status}`}>
-              {STATUS_LABELS[project.status]}
-            </span>
-          ) : null}
+        <div className="project-visual">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            width={1280}
+            height={720}
+            alt={project.imageAlt}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <h3 className="project-name">{project.name}</h3>
-        <dl className="project-parts">
-          <div>
-            <dt>Problem</dt>
-            <dd>{project.problem}</dd>
-          </div>
-          <div>
-            <dt>Actions</dt>
-            <dd>{project.actions}</dd>
-          </div>
-          <div>
-            <dt>Outcomes</dt>
-            <dd>{project.outcomes}</dd>
-          </div>
-        </dl>
-        <ProjectActions project={project} />
+        <div className="project-body">
+          <h3 className="project-name">{project.name}</h3>
+          <p className="project-tag">{project.stack}</p>
+          <p className="project-summary">{project.summary}</p>
+          <ul className="list-check project-highlights">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <ProjectActions project={project} />
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+function CompactCard({ project }: { project: CompactProject }) {
+  return (
+    <Reveal>
+      <article className="project-compact">
+        <div className="project-meta-row">
+          <h4 className="project-compact-name">{project.name}</h4>
+          {project.label ? <span className="project-status">{project.label}</span> : null}
+        </div>
+        <p className="project-tag">{project.stack}</p>
+        <p className="project-summary">{project.summary}</p>
+        <ProjectActions project={project} compact />
       </article>
     </Reveal>
   );
@@ -176,23 +109,16 @@ export default function Projects() {
           </h2>
         </header>
 
-        <div className="project-groups">
-          {projects.groups.map((group) => (
-            <div key={group.id} className="project-group">
-              <header className="project-group-header">
-                <h3 className="project-group-title">{group.title}</h3>
-                <p className="project-group-blurb">{group.blurb}</p>
-              </header>
-              <div className="projects-grid">
-                {group.items.map((project, index) => (
-                  <ProjectCard
-                    key={project.name}
-                    project={project}
-                    delay={index * 70}
-                  />
-                ))}
-              </div>
-            </div>
+        <div className="projects-list">
+          {projects.featured.map((project) => (
+            <FeaturedCard key={project.name} project={project} />
+          ))}
+        </div>
+
+        <h3 className="project-group-title">{projects.moreTitle}</h3>
+        <div className="projects-grid">
+          {projects.more.map((project) => (
+            <CompactCard key={project.name} project={project} />
           ))}
         </div>
       </div>

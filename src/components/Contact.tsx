@@ -4,7 +4,11 @@ import { useState } from 'react';
 import { contact, site } from '@/data/content';
 import Reveal from './Reveal';
 
-const RAW_FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+// Accept either the bare id or the full https://formspree.io/f/<id> endpoint.
+const RAW_FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim()
+  .replace(/\/+$/, '')
+  .split('/')
+  .pop();
 const FORMSPREE_ID =
   RAW_FORMSPREE_ID && RAW_FORMSPREE_ID !== 'your-formspree-id' ? RAW_FORMSPREE_ID : '';
 
@@ -99,7 +103,7 @@ export default function Contact() {
         form.reset();
       } catch {
         setError(true);
-        setStatus('Could not send via the form. Opening your email app instead…');
+        setStatus(`Could not send via the form. Opening your email app instead. If it does not open, email ${site.email}.`);
         openMailto(payload);
       } finally {
         setSending(false);
@@ -108,7 +112,7 @@ export default function Contact() {
     }
 
     openMailto(payload);
-    setStatus('Opening your email app with this message.');
+    setStatus(`Opening your email app with this message. If it does not open, email ${site.email}.`);
   };
 
   return (
@@ -148,7 +152,6 @@ export default function Contact() {
               className="contact-form"
               onSubmit={handleSubmit}
               aria-label="Contact form"
-              autoComplete="off"
             >
               <div className="form-group">
                 <label htmlFor="name">Your name</label>
@@ -157,7 +160,7 @@ export default function Contact() {
                   id="name"
                   name="name"
                   placeholder="Your name"
-                  autoComplete="off"
+                  autoComplete="name"
                   required
                 />
               </div>
@@ -168,7 +171,7 @@ export default function Contact() {
                   id="email"
                   name="email"
                   placeholder="you@example.com"
-                  autoComplete="off"
+                  autoComplete="email"
                   required
                 />
               </div>

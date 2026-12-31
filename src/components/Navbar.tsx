@@ -5,7 +5,7 @@ import { navLinks, site } from '@/data/content';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToHash } from '@/utils/scroll';
 
-const SECTION_IDS = ['home', ...navLinks.map((l) => l.href.slice(1))] as const;
+const SECTION_IDS = ['home', ...navLinks.map((l) => l.href.slice(1)), 'contact'] as const;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -52,7 +52,8 @@ export default function Navbar() {
       <div className="nav-actions">
         <a
           href="#contact"
-          className="btn btn-primary nav-cta"
+          className={`btn btn-primary nav-cta${activeId === 'contact' ? ' is-active' : ''}`}
+          aria-current={activeId === 'contact' ? 'page' : undefined}
           onClick={(e) => handleNavClick(e, '#contact')}
         >
           Contact me

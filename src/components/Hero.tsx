@@ -1,5 +1,6 @@
 'use client';
 
+import Highlights from '@/components/Highlights';
 import ResumeDownload from '@/components/ResumeDownload';
 import { site } from '@/data/content';
 import { scrollToHash } from '@/utils/scroll';
@@ -32,17 +33,18 @@ export default function Hero() {
           <div className="hero-cta hero-anim">
             <ResumeDownload variant="primary" />
             <a
-              href="#contact"
+              href="#projects"
               className="btn btn-secondary"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToHash('#contact');
+                scrollToHash('#projects');
               }}
             >
-              Contact me
+              View projects
             </a>
           </div>
         </div>
+        <Highlights />
       </div>
     </header>
   );

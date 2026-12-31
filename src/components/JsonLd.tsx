@@ -29,7 +29,7 @@ export default function JsonLd() {
       'React',
       'TypeScript',
       'Python',
-      'FastAPI',
+      'Next.js',
       'Laravel',
       'REST APIs',
       'Flutter',

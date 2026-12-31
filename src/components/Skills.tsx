@@ -13,10 +13,7 @@ export default function Skills() {
         </header>
         <Reveal className="skills-matrix">
           {skills.groups.map((group) => (
-            <div
-              key={group.title}
-              className={`skill-group${'wide' in group && group.wide ? ' skill-group-wide' : ''}`}
-            >
+            <div key={group.title} className="skill-group">
               <h3 className="skill-group-title">{group.title}</h3>
               <ul className="skill-chips">
                 {group.items.map((item) => (

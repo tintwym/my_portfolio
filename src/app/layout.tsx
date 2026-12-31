@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     'TypeScript',
     'Spring Boot',
     'Java',
-    'FastAPI',
+    'Next.js',
     'NUS',
     'Tint Wai Yan Min',
     'Andrew',
