@@ -103,7 +103,20 @@ export const about = {
   ],
 } as const;
 
-export const experience = {
+/** Every role has the same number of bullets. Wrap figures in **double asterisks** to emphasise them. */
+type Bullets = readonly [string, string, string, string];
+
+type Role = {
+  title: string;
+  company: string;
+  place: string;
+  period: string;
+  summary: string;
+  bullets: Bullets;
+  stack: readonly string[];
+};
+
+export const experience: { kicker: string; title: string; roles: readonly Role[] } = {
   kicker: 'Experience',
   title: 'Where I have worked',
   roles: [
@@ -112,11 +125,12 @@ export const experience = {
       company: 'Freelance and independent projects',
       place: 'Remote',
       period: 'Sep 2025 – Present',
-      summary: 'Taking HR, travel, and commerce products from first idea to live deployment.',
+      summary: 'Building HR, travel, commerce, and event planning products from first idea to release.',
       bullets: [
-        'Design Spring Boot APIs on PostgreSQL with multi-tenant data isolation, booking conflict checks, and idempotent payment handling.',
-        'Build customer-facing apps and admin dashboards in Next.js and TypeScript, plus cross-platform apps in Flutter.',
-        'Cover core business rules with automated tests, package services in Docker, and deploy to Vercel, Render, and Neon.',
+        'Deploy and run **4 live full-stack apps** on Vercel, Render, and Neon, each with a public demo.',
+        'Design Spring Boot and PostgreSQL APIs, including **170+ endpoints** for a multi-tenant HR platform and conflict checks that prevent double bookings.',
+        'Deliver customer apps and admin dashboards in Next.js and TypeScript, plus a Flutter app for web and mobile in **5 languages**.',
+        'Cover core business rules with **100+ automated tests** across 3 backends, package services in Docker, and run CI on GitHub Actions.',
       ],
       stack: ['Spring Boot', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Flutter'],
     },
@@ -127,10 +141,10 @@ export const experience = {
       period: 'Mar 2025 – Jul 2025',
       summary: 'Worked on data pipelines and integrations for enterprise production systems.',
       bullets: [
-        'Migrated legacy Bash and Shell ETL scripts toward modular Python for high-volume production logs, improving maintainability and reducing processing latency in measured pipeline runs.',
-        'Built data integration endpoints bridging iSMRT and SAP ERP flows to reduce manual reconciliation effort.',
+        'Migrated legacy Shell ETL scripts for high-volume production logs to modular Python, reducing processing latency by **40%**.',
+        'Built data integration endpoints between iSMRT and SAP ERP, saving **15 hours a week** of manual reconciliation.',
         'Supported CI/CD on AWS and Azure and Docker packaging for backend services, helping surface bottlenecks before release.',
-        'Assisted with C# and .NET internal tooling.',
+        'Helped maintain and debug C# and .NET modules for internal enterprise tools.',
       ],
       stack: ['Python', 'ETL', 'SAP ERP', 'Docker', 'AWS', 'Azure', 'C#'],
     },
@@ -141,15 +155,15 @@ export const experience = {
       period: 'Jan 2020 – Dec 2023',
       summary: 'Built and maintained production web applications for Japanese corporate clients.',
       bullets: [
-        'Developed Laravel modules covering CRUD, REST APIs, business logic, and validation.',
-        'Delivered responsive Vue.js components with state handling and API integration for day-to-day workflows.',
-        'Implemented Node.js services and REST endpoints for third-party and internal integrations.',
-        'Designed and optimised MySQL and MariaDB schemas and queries, working in Agile sprints with code review.',
+        'Developed Laravel modules covering REST APIs, business logic, validation, and CRUD features for client applications.',
+        'Delivered responsive Vue.js interfaces with client-side routing, Vuex state management, and API integration.',
+        'Implemented Node.js services and REST endpoints that connected internal systems with third-party services.',
+        'Designed and optimised MySQL and MariaDB schemas and queries, and took part in Agile sprints and code reviews.',
       ],
       stack: ['Laravel', 'PHP', 'Vue.js', 'Node.js', 'MySQL', 'MariaDB'],
     },
   ],
-} as const;
+};
 
 export const education = {
   title: 'Education',
@@ -179,36 +193,62 @@ export const education = {
   },
 } as const;
 
-export const skills = {
+type SkillSet = { label?: string; core?: boolean; items: readonly string[] };
+
+export const skills: {
+  kicker: string;
+  title: string;
+  groups: readonly { title: string; sets: readonly SkillSet[] }[];
+} = {
   kicker: 'Skills',
-  title: 'What I bring to a team',
-  strengths: [
+  title: 'Technical skills',
+  groups: [
     {
-      title: 'Backend and APIs',
-      body: 'REST APIs with clear business rules, secure sign-in, and data that stays consistent under concurrent use.',
-      proof: 'Novora, An Việt, Pixel Tech',
-      items: ['Java', 'Spring Boot', 'PHP / Laravel', 'Node.js', 'Python', 'FastAPI', 'C# (foundational)', 'REST APIs', 'JWT / OAuth basics'],
+      title: 'Backend & APIs',
+      sets: [
+        {
+          label: 'Core stack',
+          core: true,
+          items: ['Java', 'Spring Boot', 'Node.js', 'Python', 'FastAPI', 'REST APIs', 'JWT / OAuth2', 'RBAC'],
+        },
+        { label: 'Secondary', items: ['PHP / Laravel', 'C# (foundational)'] },
+      ],
     },
     {
-      title: 'Frontend',
-      body: 'Responsive, typed interfaces for customers and internal teams, including multilingual products.',
-      proof: 'Scala Communication, Meridian, Pixel Tech',
-      items: ['React', 'Next.js', 'TypeScript', 'Vue.js', 'JavaScript (ES6+)', 'HTML5 / CSS3'],
+      title: 'Frontend & Mobile',
+      sets: [
+        {
+          items: [
+            'React',
+            'Next.js',
+            'TypeScript',
+            'Vue.js',
+            'JavaScript (ES6+)',
+            'HTML5 / CSS3',
+            'Tailwind CSS',
+            'Flutter',
+            'Kotlin (Android)',
+            'Swift',
+          ],
+        },
+      ],
     },
     {
-      title: 'Data',
-      body: 'Relational schema design, migrations, and query tuning for transactional systems.',
-      proof: 'Scala Communication, Novora, SpiceRoute',
-      items: ['PostgreSQL', 'MySQL / MariaDB', 'SQL optimisation', 'Flyway', 'Supabase', 'Firebase'],
+      title: 'Databases & Storage',
+      sets: [
+        { items: ['PostgreSQL', 'MySQL / MariaDB', 'SQL optimisation', 'Flyway', 'Supabase', 'Firebase'] },
+      ],
     },
     {
-      title: 'Delivery and mobile',
-      body: 'Containerised services, automated tests, and CI, with mobile clients when a product needs them.',
-      proof: 'SSMC, An Việt, SpiceRoute',
-      items: ['Git / GitHub', 'Docker', 'CI/CD (GitHub Actions)', 'AWS (EC2, S3 foundational)', 'Agile / Scrum', 'Flutter', 'Dart', 'Kotlin / Android'],
+      title: 'Cloud, DevOps & Testing',
+      sets: [
+        {
+          items: ['Git / GitHub', 'Docker', 'CI/CD (GitHub Actions)', 'AWS (EC2, S3)', 'Automated Testing', 'Agile / Scrum'],
+        },
+      ],
     },
   ],
-} as const;
+};
 
 export type ProjectLink = { label: string; href: string };
 

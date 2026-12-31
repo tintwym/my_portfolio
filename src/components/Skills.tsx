@@ -12,18 +12,22 @@ export default function Skills() {
           </h2>
         </header>
         <Reveal className="skills-grid">
-          {skills.strengths.map((group) => (
+          {skills.groups.map((group) => (
             <article key={group.title} className="skill-card">
               <h3>{group.title}</h3>
-              <p>{group.body}</p>
-              <ul className="chips">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="skill-proof">
-                <span>Seen in</span> {group.proof}
-              </p>
+              {group.sets.map((set) => (
+                <div
+                  key={set.label ?? group.title}
+                  className={set.core ? 'skill-set skill-set--core' : 'skill-set'}
+                >
+                  {set.label ? <h4>{set.label}</h4> : null}
+                  <ul className="chips">
+                    {set.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </article>
           ))}
         </Reveal>

@@ -28,7 +28,11 @@ export default function Experience() {
                 <p className="experience-summary">{role.summary}</p>
                 <ul className="experience-bullets">
                   {role.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet}>
+                      {bullet
+                        .split('**')
+                        .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
+                    </li>
                   ))}
                 </ul>
                 <ul className="chips" aria-label="Technologies">
