@@ -5,7 +5,7 @@ export const site = {
   availability: 'Available for full-time roles in Singapore',
   headline: { lead: 'I build complete web products,', accent: 'from database to interface.' },
   heroLead:
-    '3+ years of production experience. I work mainly in Java Spring Boot, React, and Next.js, building software that stays reliable when real people use it.',
+    '4+ years of production experience. I work mainly in Java Spring Boot, React, and Next.js, building software that stays reliable when real people use it.',
   email: 'tintwaiyanmin.sg@gmail.com',
   phone: '+65 9072 9943',
   linkedin: 'https://www.linkedin.com/in/tint-wai-yan-min-a689b430b/',
