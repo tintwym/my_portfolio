@@ -81,7 +81,7 @@ export const mobileTabs = [
 export const glance = {
   title: 'At a glance',
   items: [
-    { label: 'Looking for', value: 'Full-stack developer', detail: 'Full-time roles in Singapore' },
+    { label: 'Looking for', value: 'Full-Stack Developer', detail: 'Full-time roles in Singapore' },
     { label: 'Core stack', value: 'Spring Boot + React', detail: 'Java, TypeScript, Next.js, PostgreSQL' },
     { label: 'Experience', value: '3+ years in production', detail: 'Plus an internship at SSMC, Singapore' },
     { label: 'Education', value: 'NUS ISS', detail: 'Graduate Diploma in Systems Analysis' },
@@ -141,7 +141,7 @@ export const experience: { kicker: string; title: string; roles: readonly Role[]
       period: 'Mar 2025 – Jul 2025',
       summary: 'Worked on data pipelines and integrations for enterprise production systems.',
       bullets: [
-        'Migrated legacy Shell ETL scripts for high-volume production logs to modular Python, reducing processing latency by **40%**.',
+        'Migrated legacy shell ETL scripts for high-volume production logs to modular Python, reducing processing latency by **40%**.',
         'Built data integration endpoints between iSMRT and SAP ERP, saving **15 hours a week** of manual reconciliation.',
         'Supported CI/CD on AWS and Azure and Docker packaging for backend services, helping surface bottlenecks before release.',
         'Helped maintain and debug C# and .NET modules for internal enterprise tools.',
@@ -207,36 +207,28 @@ export const skills: {
       title: 'Backend & APIs',
       sets: [
         {
-          label: 'Core stack',
+          label: 'Core Stack',
           core: true,
-          items: ['Java', 'Spring Boot', 'Node.js', 'Python', 'FastAPI', 'REST APIs', 'JWT / OAuth2', 'RBAC'],
+          items: ['Java', 'Spring Boot', 'Node.js', 'Python', 'FastAPI', 'REST APIs', 'JWT / OAuth 2.0', 'RBAC'],
         },
-        { label: 'Secondary', items: ['PHP / Laravel', 'C# (foundational)'] },
+        { label: 'Secondary', items: ['PHP / Laravel', 'C# (Foundational)'] },
       ],
     },
     {
       title: 'Frontend & Mobile',
       sets: [
         {
-          items: [
-            'React',
-            'Next.js',
-            'TypeScript',
-            'Vue.js',
-            'JavaScript (ES6+)',
-            'HTML5 / CSS3',
-            'Tailwind CSS',
-            'Flutter',
-            'Kotlin (Android)',
-            'Swift',
-          ],
+          label: 'Web',
+          core: true,
+          items: ['React', 'Next.js', 'TypeScript', 'Vue.js', 'JavaScript (ES6+)', 'HTML5 / CSS3', 'Tailwind CSS'],
         },
+        { label: 'Mobile', items: ['Flutter', 'Kotlin (Android)', 'Swift'] },
       ],
     },
     {
       title: 'Databases & Storage',
       sets: [
-        { items: ['PostgreSQL', 'MySQL / MariaDB', 'SQL optimisation', 'Flyway', 'Supabase', 'Firebase'] },
+        { items: ['PostgreSQL', 'MySQL / MariaDB', 'SQL Optimisation', 'Flyway', 'Supabase', 'Firebase'] },
       ],
     },
     {
@@ -308,9 +300,9 @@ export const projects: {
         'Syncs employee changes to a companion CRM without losing updates when it is offline.',
       ],
       facts: [
-        { value: '50+', label: 'automated tests' },
-        { value: '20+', label: 'API controllers' },
-        { value: 'Multi-tenant', label: 'architecture' },
+        { value: '50+', label: 'Automated Tests' },
+        { value: '20+', label: 'API Controllers' },
+        { value: 'Multi-tenant', label: 'Architecture' },
       ],
       architecture: [
         { layer: 'Web app', tech: 'Next.js on Vercel' },
@@ -358,9 +350,9 @@ export const projects: {
         'Plans trips with Gemini and falls back to the catalogue when the AI is unavailable.',
       ],
       facts: [
-        { value: '30+', label: 'automated tests' },
-        { value: '3', label: 'languages' },
-        { value: 'CI', label: 'on GitHub Actions' },
+        { value: '30+', label: 'Automated Tests' },
+        { value: '3', label: 'Languages' },
+        { value: 'CI', label: 'On GitHub Actions' },
       ],
       architecture: [
         { layer: 'Guest and staff apps', tech: 'Next.js on Vercel' },
@@ -412,9 +404,9 @@ export const projects: {
         'Offers natural-language product search and bundle suggestions powered by Gemini.',
       ],
       facts: [
-        { value: 'Idempotent', label: 'checkout' },
-        { value: 'Stripe', label: 'webhooks' },
-        { value: '25+', label: 'automated tests' },
+        { value: 'Idempotent', label: 'Checkout' },
+        { value: 'Stripe', label: 'Webhooks' },
+        { value: '25+', label: 'Automated Tests' },
       ],
       architecture: [
         { layer: 'Store and admin', tech: 'Next.js on Vercel' },
@@ -466,9 +458,9 @@ export const projects: {
         'Generates event proposals with Gemini and exports them to PDF or calendar.',
       ],
       facts: [
-        { value: 'Vite → Next.js', label: 'migration' },
-        { value: 'PDF + ICS', label: 'export' },
-        { value: 'RSVP', label: 'links for guests' },
+        { value: 'Vite → Next.js', label: 'Migration' },
+        { value: 'PDF + ICS', label: 'Export' },
+        { value: 'RSVP', label: 'Links for Guests' },
       ],
       architecture: [
         { layer: 'Web app', tech: 'Next.js on Vercel' },

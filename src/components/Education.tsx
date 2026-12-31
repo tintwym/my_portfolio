@@ -14,12 +14,14 @@ export default function Education() {
           </li>
         ))}
       </ul>
-      <h3 className="about-subtitle">{education.certifications.title}</h3>
-      <ul className="chips">
-        {education.certifications.list.map((cert) => (
-          <li key={cert}>{cert}</li>
-        ))}
-      </ul>
+      <article className="skill-card certificate-card">
+        <h3>{education.certifications.title}</h3>
+        <ul className="chips">
+          {education.certifications.list.map((cert) => (
+            <li key={cert}>{cert}</li>
+          ))}
+        </ul>
+      </article>
     </div>
   );
 }
