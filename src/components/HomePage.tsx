@@ -3,10 +3,10 @@
 import { useEffect } from 'react';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
-import Education from '@/components/Education';
 import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
+import Highlights from '@/components/Highlights';
 import MobileTabBar from '@/components/MobileTabBar';
 import Navbar from '@/components/Navbar';
 import Projects from '@/components/Projects';
@@ -50,11 +50,11 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <Highlights />
         <Projects />
         <Experience />
         <Skills />
         <About />
-        <Education />
         <Contact />
       </main>
       <Footer />

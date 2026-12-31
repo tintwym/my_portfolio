@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 
 export default function Skills() {
   return (
-    <section id="skills" className="section section-tint" aria-labelledby="skills-heading">
+    <section id="skills" className="section" aria-labelledby="skills-heading">
       <div className="section-inner">
         <header className="section-header">
           <p className="section-kicker">{skills.kicker}</p>
@@ -11,16 +11,20 @@ export default function Skills() {
             {skills.title}
           </h2>
         </header>
-        <Reveal className="skills-matrix">
-          {skills.groups.map((group) => (
-            <div key={group.title} className="skill-group">
-              <h3 className="skill-group-title">{group.title}</h3>
-              <ul className="skill-chips">
+        <Reveal className="skills-grid">
+          {skills.strengths.map((group) => (
+            <article key={group.title} className="skill-card">
+              <h3>{group.title}</h3>
+              <p>{group.body}</p>
+              <ul className="chips">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
+              <p className="skill-proof">
+                <span>Seen in</span> {group.proof}
+              </p>
+            </article>
           ))}
         </Reveal>
       </div>

@@ -5,7 +5,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="section"
+      className="section section-alt"
       aria-labelledby="experience-heading"
     >
       <div className="section-inner">
@@ -15,22 +15,25 @@ export default function Experience() {
             {experience.title}
           </h2>
         </header>
-        <div className="experience-list">
+        <div className="timeline">
           {experience.roles.map((role) => (
-            <Reveal key={role.period}>
+            <Reveal key={role.period} className="timeline-row">
+              <div className="timeline-when">
+                <p className="experience-period">{role.period}</p>
+                <p>{role.place}</p>
+              </div>
               <article className="experience-item">
-                <header className="experience-head">
-                  <div>
-                    <h3 className="experience-title">{role.title}</h3>
-                    <p className="experience-meta">{role.meta}</p>
-                  </div>
-                  <p className="experience-period">{role.period}</p>
-                </header>
+                <h3 className="experience-title">{role.title}</h3>
+                <p className="experience-company">{role.company}</p>
+                <p className="experience-summary">{role.summary}</p>
                 <ul className="experience-bullets">
-                  {role.bullets.map((b) => (
-                    <li key={b.label}>
-                      <strong>{b.label}:</strong> {b.text}
-                    </li>
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <ul className="chips" aria-label="Technologies">
+                  {role.stack.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </article>

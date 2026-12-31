@@ -56,7 +56,7 @@ export default function Navbar() {
           aria-current={activeId === 'contact' ? 'page' : undefined}
           onClick={(e) => handleNavClick(e, '#contact')}
         >
-          Contact me
+          Get in touch
         </a>
       </div>
     </nav>

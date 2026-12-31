@@ -10,7 +10,6 @@ const SECTION_IDS = ['home', ...navLinks.map((l) => l.href.slice(1)), 'contact']
 /** Sections without their own tab highlight the neighbouring tab. */
 function resolveTabId(sectionId: string) {
   if (sectionId === 'skills') return 'experience';
-  if (sectionId === 'education') return 'about';
   return sectionId;
 }
 

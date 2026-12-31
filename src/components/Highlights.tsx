@@ -1,14 +1,17 @@
-import { highlights } from '@/data/content';
+import { glance } from '@/data/content';
 
 export default function Highlights() {
   return (
-    <ul className="highlights-grid hero-anim" aria-label="Career highlights">
-      {highlights.items.map((item) => (
-        <li key={item.label} className="highlight-card">
-          <p className="highlight-value">{item.value}</p>
-          <p className="highlight-label">{item.label}</p>
-        </li>
-      ))}
-    </ul>
+    <section className="glance" aria-label={glance.title}>
+      <dl className="glance-grid">
+        {glance.items.map((item) => (
+          <div key={item.label} className="glance-item">
+            <dt>{item.label}</dt>
+            <dd className="glance-value">{item.value}</dd>
+            <dd className="glance-detail">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
