@@ -188,7 +188,7 @@ export default function ResumeDownload({
         className="resume-download-menu resume-download-menu--portal"
         id={menuId}
         role="menu"
-        aria-label="Resume versions"
+        aria-label="CV versions"
         style={{
           top: menuPosition.top ?? 'auto',
           bottom: menuPosition.bottom ?? 'auto',
@@ -268,7 +268,7 @@ export default function ResumeDownload({
             <button
               type="button"
               className="resume-download-toggle btn"
-              aria-label="Choose resume version"
+              aria-label="Choose CV version"
               aria-expanded={open}
               aria-controls={menuId}
               aria-haspopup="menu"

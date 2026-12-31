@@ -319,7 +319,7 @@ export const projects: {
         {
           title: 'Reliable sync with the CRM',
           problem: 'Employee updates could be lost while the CRM service was asleep or redeploying.',
-          solution: 'Changes go into an outbox queue and are retried with growing delays. A full reconcile covers anything that still fails.',
+          solution: 'Changes go into an outbox queue and are retried with growing delays. A full reconciliation covers anything that still fails.',
         },
         {
           title: 'Trusted service-to-service calls',
@@ -369,7 +369,7 @@ export const projects: {
         {
           title: 'An AI planner that always answers',
           problem: 'Model calls can fail, and open AI endpoints can run up costs.',
-          solution: 'Trip planning is rate limited and builds an itinerary from the catalogue whenever Gemini does not return one.',
+          solution: 'Trip planning is rate-limited and builds an itinerary from the catalogue whenever Gemini does not return one.',
         },
         {
           title: 'Recommendations guests can understand',
@@ -471,7 +471,7 @@ export const projects: {
       decisions: [
         {
           title: 'Conflict-free schedules',
-          problem: 'Events that run past midnight are easy to double book.',
+          problem: 'Events that run past midnight are easy to double-book.',
           solution: 'The timeline checks same-day and overnight overlaps per venue, and splits multi-night stays without counting the price twice.',
         },
         {
